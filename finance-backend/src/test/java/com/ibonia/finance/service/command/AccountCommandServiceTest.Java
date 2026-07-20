@@ -15,6 +15,8 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
+import java.util.Optional;
+import jakarta.persistence.EntityNotFoundException;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -53,6 +55,7 @@ class AccountCommandServiceTest {
         Account existing = Account.builder()
                 .id(1L).name("Ancien nom").type(AccountType.CHECKING).balance(new BigDecimal("100.00")).build();
         when(accountRepository.findById(1L)).thenReturn(Optional.of(existing));
+        when(accountRepository.saveAndFlush(any(Account.class))).thenAnswer(inv -> inv.getArgument(0));
 
         AccountResponse result = accountCommandService.update(1L,
                 new UpdateAccountRequest("Nouveau nom", AccountType.SAVINGS));
@@ -61,7 +64,7 @@ class AccountCommandServiceTest {
         assertThat(result.type()).isEqualTo(AccountType.SAVINGS);
         assertThat(result.balance()).isEqualByComparingTo("100.00");
     }
-
+    
     @Test
     void update_shouldThrow_whenAccountNotFound() {
         when(accountRepository.findById(99L)).thenReturn(Optional.empty());

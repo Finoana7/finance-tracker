@@ -10,7 +10,8 @@ public record AccountResponse(
         String name,
         AccountType type,
         BigDecimal balance,
-        Instant createdAt
+        Instant createdAt,
+        Instant updatedAt
 ) {
     public static AccountResponse from(Account account) {
         return new AccountResponse(
@@ -18,7 +19,8 @@ public record AccountResponse(
                 account.getName(),
                 account.getType(),
                 account.getBalance(),
-                account.getCreatedAt()
+                account.getCreatedAt(),
+                account.getUpdatedAt()
         );
     }
 }

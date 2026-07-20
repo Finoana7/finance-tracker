@@ -38,4 +38,10 @@ public class GlobalExceptionHandler {
         map.put("message", message);
         return map;
     }
+
+    @ExceptionHandler(org.springframework.dao.DataIntegrityViolationException.class)
+    public ResponseEntity<Map<String, Object>> handleIntegrityViolation(
+            org.springframework.dao.DataIntegrityViolationException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(body("Duplicate or invalid data: " + ex.getMostSpecificCause().getMessage()));
+    }
 }

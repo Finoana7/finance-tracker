@@ -38,7 +38,8 @@ public class AccountCommandServiceImpl implements AccountCommandService {
                 .orElseThrow(() -> new EntityNotFoundException("Account " + id + " not found"));
         account.setName(request.name());
         account.setType(request.type());
-        return AccountResponse.from(account);
+        Account saved = accountRepository.saveAndFlush(account);
+        return AccountResponse.from(saved);
     }
 
     @Override
