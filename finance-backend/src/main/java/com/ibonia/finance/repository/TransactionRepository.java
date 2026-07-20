@@ -9,6 +9,8 @@ import java.util.List;
 @Repository
 public interface TransactionRepository extends JpaRepository<Transaction, Long> {
     boolean existsByAccountId(Long accountId);
+    boolean existsByCategoryId(Long categoryId);
+    List<Transaction> findByAccountId(Long accountId);
     List<Transaction> findByAccountIdAndTransactionDateBetween(Long accountId, LocalDate start, LocalDate end);
     List<Transaction> findByCategoryIdAndTransactionDateBetween(Long categoryId, LocalDate start, LocalDate end);
 }

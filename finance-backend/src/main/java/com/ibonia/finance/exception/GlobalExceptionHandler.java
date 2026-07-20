@@ -39,9 +39,18 @@ public class GlobalExceptionHandler {
         return map;
     }
 
-    @ExceptionHandler(org.springframework.dao.DataIntegrityViolationException.class)
-    public ResponseEntity<Map<String, Object>> handleIntegrityViolation(
-            org.springframework.dao.DataIntegrityViolationException ex) {
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(body("Duplicate or invalid data: " + ex.getMostSpecificCause().getMessage()));
+    @ExceptionHandler(ResourceHasDependenciesException.class)
+    public ResponseEntity<Map<String, Object>> handleConflict(ResourceHasDependenciesException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(body(ex.getMessage()));
+    }
+
+    @ExceptionHandler(InsufficientBalanceException.class)
+    public ResponseEntity<Map<String, Object>> handleInsufficientBalance(InsufficientBalanceException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(body(ex.getMessage()));
+    }
+
+    @ExceptionHandler(java.time.format.DateTimeParseException.class)
+    public ResponseEntity<Map<String, Object>> handleDateParseError(java.time.format.DateTimeParseException ex) {
+        return ResponseEntity.badRequest().body(body("Invalid date format, expected yyyy-MM (e.g. 2026-07)"));
     }
 }

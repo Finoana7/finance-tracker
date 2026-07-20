@@ -4,8 +4,11 @@ import com.ibonia.finance.dto.command.CreateCategoryRequest;
 import com.ibonia.finance.dto.command.UpdateCategoryLimitRequest;
 import com.ibonia.finance.dto.query.CategoryResponse;
 import com.ibonia.finance.entity.Category;
+import com.ibonia.finance.exception.CategoryHasTransactionsException;
 import com.ibonia.finance.repository.CategoryRepository;
+import com.ibonia.finance.repository.TransactionRepository;
 import com.ibonia.finance.service.command.CategoryCommandService;
+
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -17,6 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class CategoryCommandServiceImpl implements CategoryCommandService {
 
     private final CategoryRepository categoryRepository;
+    private final TransactionRepository transactionRepository;
 
     @Override
     public CategoryResponse create(CreateCategoryRequest request) {
@@ -39,7 +43,9 @@ public class CategoryCommandServiceImpl implements CategoryCommandService {
 
     @Override
     public void delete(Long id) {
+        if (transactionRepository.existsByCategoryId(id)) {
+            throw new CategoryHasTransactionsException(id);
+        }
         categoryRepository.deleteById(id);
     }
-
 }

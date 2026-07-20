@@ -35,7 +35,12 @@ public class Transaction {
 
     private String note;
 
-    @Builder.Default
     @Column(name = "created_at", nullable = false, updatable = false)
-    private Instant createdAt = Instant.now();
+    private Instant createdAt;
+
+    @PrePersist
+    protected void onCreate() {
+        Instant now = Instant.now();
+        this.createdAt = now;
+    }
 }
