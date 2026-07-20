@@ -41,7 +41,7 @@ public class TransactionCommandServiceImpl implements TransactionCommandService 
                 : account.getBalance().subtract(request.amount());
 
         if (newBalance.compareTo(BigDecimal.ZERO) < 0) {
-            throw new InsufficientBalanceException(accountId, request.amount(), account.getBalance());
+                throw new InsufficientBalanceException(account.getName(), request.amount(), account.getBalance());
         }
 
         // Règle 4 : dépassement de limite catégorie (avertissement seulement, jamais bloquant)

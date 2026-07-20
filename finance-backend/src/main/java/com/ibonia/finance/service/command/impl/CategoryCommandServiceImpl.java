@@ -43,9 +43,11 @@ public class CategoryCommandServiceImpl implements CategoryCommandService {
 
     @Override
     public void delete(Long id) {
+        Category category = categoryRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Category " + id + " not found"));
         if (transactionRepository.existsByCategoryId(id)) {
-            throw new CategoryHasTransactionsException(id);
+            throw new CategoryHasTransactionsException(category.getName());
         }
-        categoryRepository.deleteById(id);
+        categoryRepository.delete(category);
     }
 }
