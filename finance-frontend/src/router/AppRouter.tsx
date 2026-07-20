@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Sidebar from "../components/layout/Sidebar";
 import Accounts from "../pages/Accounts";
 import Categories from "../pages/Categories";
