@@ -44,8 +44,11 @@ public class AccountCommandServiceImpl implements AccountCommandService {
 
     @Override
     public void delete(Long id) {
+        Account account = accountRepository.findById(id)
+            .orElseThrow(() -> new EntityNotFoundException("Account " + id + " not found"));
+
         if (transactionRepository.existsByAccountId(id)) {
-            throw new AccountHasTransactionsException(id);
+            throw new AccountHasTransactionsException(account.getName());
         }
         accountRepository.deleteById(id);
     }

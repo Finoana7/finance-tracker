@@ -1,7 +1,7 @@
 package com.ibonia.finance.exception;
 
 public class AccountHasTransactionsException extends ResourceHasDependenciesException {
-    public AccountHasTransactionsException(Long accountId) {
-        super("Account " + accountId + " has existing transactions and cannot be deleted");
+    public AccountHasTransactionsException(String accountName) {
+        super("Account " + accountName + " has existing transactions and cannot be deleted");
     }
 }

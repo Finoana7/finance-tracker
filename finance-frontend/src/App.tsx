@@ -1,14 +1,5 @@
+import AppRouter from "./router/AppRouter";
 
-function App() {
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-        </div>
-      </section>
-    </>
-  )
+export default function App() {
+  return <AppRouter />;
 }
-
-export default App
