@@ -6,7 +6,7 @@ your spending. REST API backend + web frontend.
 
 ## Live demo
 
-- **Frontend:** `https://resourceful-rebirth-production-c830.up.railway.app/categories`
+- **Frontend:** `https://resourceful-rebirth-production-c830.up.railway.app`
 - **API:** `https://finance-tracker-production-780f.up.railway.app/api`
 
 > The API runs on a free tier that sleeps when idle — the first request after a
