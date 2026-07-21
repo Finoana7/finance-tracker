@@ -6,8 +6,8 @@ your spending. REST API backend + web frontend.
 
 ## Live demo
 
-- **Frontend:** `<your-frontend-url>`
-- **API:** `<your-backend-url>/api`
+- **Frontend:** `https://resourceful-rebirth-production-c830.up.railway.app/categories`
+- **API:** `https://finance-tracker-production-780f.up.railway.app/api`
 
 > The API runs on a free tier that sleeps when idle — the first request after a
 > pause can take ~30–60s to wake up. This is expected, not a bug.
