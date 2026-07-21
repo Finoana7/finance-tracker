@@ -1,75 +1,59 @@
-# React + TypeScript + Vite
+# Frontend — Personal Finance Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + TypeScript + Vite, styled with Tailwind CSS. Talks to the REST API via
+Axios.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
+# http://localhost:5173
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Environment variable
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Variable | Example | Purpose |
+|---|---|---|
+| `VITE_API_URL` | `http://localhost:8080/api` | Base URL of the API. Must be prefixed `VITE_` and **end with `/api`**. |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Create a `.env` (or `.env.local`) for local dev:
 
+```
+VITE_API_URL=http://localhost:8080/api
+```
+
+The Axios client reads it with:
+
+```ts
+axios.create({ baseURL: import.meta.env.VITE_API_URL });
+```
+
+> **Important — Vite bakes env vars at BUILD time, not runtime.** If you change
+> `VITE_API_URL`, you must rebuild. On Railway, set it as a service variable
+> *before* the build runs; changing it later requires a redeploy, not just a
+> restart.
+
+## Build
+
+```bash
+npm run build     # outputs to dist/
+npm run preview   # serve the build locally to check it
+```
+
+## Deploy (Railway)
+
+Railway has no dedicated static-hosting product, so the app runs as a small
+process that listens on `$PORT`. Set the service **Root Directory** to
+`finance-frontend`, then:
+
+- **Build:** `npm install && npm run build` (auto-detected by Nixpacks)
+- **Start command:** `npx serve -s dist -l $PORT`
+
+The `-s` (single) flag serves `index.html` for any route — required for React
+Router, so that refreshing `/accounts` or `/summary` doesn't 404. Add `serve` to
+your `devDependencies` so it's always available:
+
+```bash
+npm install --save-dev serve
 ```
