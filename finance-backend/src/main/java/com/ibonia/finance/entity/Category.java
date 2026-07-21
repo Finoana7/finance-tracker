@@ -1,14 +1,15 @@
 package com.ibonia.finance.entity;
 
 import jakarta.persistence.*;
+import lombok.*;
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
+import java.time.Instant;
 
 @Entity
 @Table(name = "categories")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Category {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -19,9 +20,21 @@ public class Category {
     @Column(name = "monthly_limit", precision = 12, scale = 2)
     private BigDecimal monthlyLimit; // nullable = pas de limite
 
-    @OneToMany(mappedBy = "category")
-    private List<Transaction> transactions = new ArrayList<>();
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private Instant createdAt;
 
-    public Category() {
+    @Column(name = "updated_at", nullable = false)
+    private Instant updatedAt;
+
+    @PrePersist
+    protected void onCreate() {
+        Instant now = Instant.now();
+        this.createdAt = now;
+        this.updatedAt = now;
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.updatedAt = Instant.now();
     }
 }
