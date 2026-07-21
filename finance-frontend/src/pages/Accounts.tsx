@@ -156,19 +156,15 @@ export default function Accounts() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {accounts.map((account) => (
-              <AccountCard key={account.id} account={account} onDelete={handleDelete} onEdit={setEditing} />
+              <AccountCard
+                key={account.id}
+                account={account}
+                onDelete={handleDelete}
+                onEdit={setEditing}
+              />
             ))}
           </div>
         )}
-
-        {accounts.map((account) => (
-          <AccountCard
-            key={account.id}
-            account={account}
-            onDelete={handleDelete}
-            onEdit={setEditing}
-          />
-        ))}
 
         {editing && (
           <EditAccountModal
@@ -177,7 +173,6 @@ export default function Accounts() {
             onSave={handleUpdate}
           />
         )}
-
       </div>
     </div>
   );
